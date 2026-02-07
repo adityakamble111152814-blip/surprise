@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Vidisha 🌹</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle, #1a0022, #000);
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Gift box */
+#gift {
+  font-size: 120px;
+  cursor: pointer;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-20px); }
+}
+
+/* Rose */
+#rose {
+  position: absolute;
+  bottom: 80px;
+  font-size: 0;
+  transition: font-size 1.8s ease-out;
+  filter: drop-shadow(0 0 20px red);
+}
+
+/* Message */
+.message {
+  position: absolute;
+  bottom: 20px;
+  color: white;
+  font-size: 26px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 2s;
+  text-shadow: 0 0 10px pink;
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="gift">🎁</div>
+<div id="rose">🌹</div>
+
+<div class="message">
+  Vidisha ❤️<br>
+  This rose blooms for you
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8a4c1a5f4.mp3">
+</audio>
+
+<script>
+const gift = document.getElementById("gift");
+const rose = document.getElementById("rose");
+const msg = document.querySelector(".message");
+const music = document.getElementById("music");
+
+function heartRain() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (3 + Math.random()*2) + "s";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 5000);
+}
+
+function openGift() {
+  gift.style.display = "none";
+  rose.style.fontSize = "120px";
+  msg.style.opacity = 1;
+  music.play().catch(()=>{});
+  setInterval(heartRain, 300);
+}
+
+/* Works on both mobile tap + click */
+gift.addEventListener("click", openGift);
+gift.addEventListener("touchstart", openGift);
+</script>
+
+</body>
+</html>
